@@ -3,7 +3,7 @@ from tweets.crud import *
 from tweets.likes import *
 from core.database_setting import execute_query
 
-PER_PAGE = 10  # Har bir sahifada ko'rsatiladigan tweetlar soni
+PER_PAGE = 10  # Number of tweets per page
 
 def get_total_pages():
     query = "SELECT COUNT(*) AS total FROM tweets"
@@ -27,11 +27,11 @@ def main_menu_handler():
                 print(f"\n--- Page {current_page}/{total_pages} ---")
                 show_all_tweets(page=current_page, per_page=PER_PAGE)
 
-                # Raqamli sahifa tanlash
-                print("\nSahifani tanlang: ", end="")
+                # Show page numbers and options
+                print("\nSelect a page: ", end="")
                 print(" | ".join(str(i) for i in range(1, total_pages + 1)))
-                print("0 - Back | 3 - Like | 4 - Unlike | 5 - Order by likes")
-                page_choice = input("Tanlov: ")
+                print("0 - Back | 3 - Like a tweet | 4 - Unlike a tweet | 5 - Order by likes")
+                page_choice = input("Choice: ")
 
                 if page_choice == "0":
                     break
@@ -47,9 +47,9 @@ def main_menu_handler():
                     elif page_choice_int == 5:
                         show_all_tweets(page=current_page, per_page=PER_PAGE, order_by_likes=True)
                     else:
-                        print("Noto'g'ri raqam")
+                        print("Invalid number")
                 else:
-                    print("Noto'g'ri tanlov")
+                    print("Invalid choice")
 
         elif choice == "2":  # Show my tweets
             show_my_tweets()
