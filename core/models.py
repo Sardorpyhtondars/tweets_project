@@ -27,8 +27,8 @@ likes = """
         CREATE TABLE IF NOT EXISTS likes
         (
             id         BIGSERIAL PRIMARY KEY,
-            user_id    BIGINT REFERENCES users (id) ON DELETE SET NULL,
-            tweet_id   BIGINT REFERENCES tweets (id) ON DELETE SET NULL,
+            user_id    BIGINT REFERENCES users (id) ON DELETE CASCADE,
+            tweet_id   BIGINT REFERENCES tweets (id) ON DELETE CASCADE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ) \
         """

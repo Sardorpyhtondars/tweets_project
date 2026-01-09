@@ -1,18 +1,57 @@
-import smtplib
 import random
+import smtplib
+from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+
+from core.database_setting import execute_query
 from core.config import EMAIL_USER, EMAIL_PASS
 
-def send_verification_code(to_email):
-    code = random.randint(000000, 999999)
 
-    msg = MIMEText(f" Your verification code: {code}")
-    msg["Subject"] = "Verification Code"
-    msg["From"] = EMAIL_USER
-    msg["To"] = to_email
+def send_email(recipient_email, subject, body):
+    """
+    Send a text email using Gmail SMTP server
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+    Args:
+        recipient_email: Recipient's email address
+        subject: Email subject
+        body: Email body text
+    """
+
+    msg = MIMEMultipart()
+    msg['From'] = EMAIL_USER
+    msg['To'] = recipient_email
+    msg['Subject'] = subject
+
+    msg.attach(MIMEText(body, 'plain'))
+
+    server = None
+    try:
+        server = smtplib.SMTP('smtp.gmail.com', 587)
+        server.starttls()
         server.login(EMAIL_USER, EMAIL_PASS)
         server.send_message(msg)
+        return True
+
+    except Exception as e:
+        print(f"Error sending email: {e}")
+        return False
+    finally:
+        if server:
+            server.quit()
+
+
+def generate_code(user_email):
+    code = str(random.randint(100000, 999999))
+
+    query = "SELECT * FROM codes WHERE code = %s"
+    params = (code,)
+    result = execute_query(query=query, params=params, fetch="one")
+
+    if result:
+        return generate_code(user_email)
+
+    query1 = "INSERT INTO codes (email, code) VALUES (%s, %s)"
+    params1 = (user_email, code)
+    execute_query(query=query1, params=params1)
 
     return code

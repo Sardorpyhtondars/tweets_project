@@ -1,8 +1,6 @@
 from typing import Optional, Union, Any
-
 import psycopg2
 from psycopg2.extras import DictCursor, DictRow
-
 from core.config import DB_CONFIG
 
 class DatabaseManager:
@@ -33,11 +31,12 @@ class DatabaseManager:
         self.cursor.execute(query, params)
     def fetchone(self, query: str, params: Union[tuple, dict, None] = None):
         self.cursor.execute(query, params)
+        return self.cursor.fetchone()
     def fetchall(self, query: str, params: Union[tuple, dict, None] = None):
         self.cursor.execute(query, params)
         return self.cursor.fetchall()
 
-def executee_query(
+def execute_query(
         query: str,
         params: Union[tuple, dict, None] = None,
         fetch: Union[str, None] = None
